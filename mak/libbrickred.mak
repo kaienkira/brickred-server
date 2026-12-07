@@ -54,7 +54,7 @@ install:
 		"$(BRICKRED_INSTALL_PREFIX)"/include/brickred
 	@cp src/brickred/codec/*.h \
 		"$(BRICKRED_INSTALL_PREFIX)"/include/brickred/codec
-	@cp src/brickred/match/*.h \
+	@cp src/brickred/math/*.h \
 		"$(BRICKRED_INSTALL_PREFIX)"/include/brickred/math
 	@cp src/brickred/protocol/*.h \
 		"$(BRICKRED_INSTALL_PREFIX)"/include/brickred/protocol
