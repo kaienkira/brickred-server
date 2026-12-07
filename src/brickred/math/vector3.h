@@ -23,6 +23,88 @@ public:
     constexpr void setX(T x) { x_ = x; }
     constexpr void setY(T y) { y_ = y; }
     constexpr void setZ(T z) { z_ = z; }
+    constexpr void set(T x, T y, T z) { x_ = x; y_ = y; z_ = z; }
+
+    constexpr bool operator==(const Vector3 &other) const
+    {
+        return x_ == other.x_ && y_ == other.y_ && z_ == other.z_;
+    }
+
+    constexpr bool operator!=(const Vector3 &other) const
+    {
+        return x_ != other.x_ || y_ != other.y_ || z_ != other.z_;
+    }
+
+    constexpr Vector3 operator-() const
+    {
+        return Vector3(-x_, -y_, -z_);
+    }
+
+    constexpr Vector3 operator+(const Vector3 &other) const
+    {
+        return Vector3(x_ + other.x_, y_ + other.y_, z_ + other.z_);
+    }
+
+    constexpr Vector3 operator-(const Vector3 &other) const
+    {
+        return Vector3(x_ - other.x_, y_ - other.y_, z_ - other.z_);
+    }
+
+    constexpr Vector3 operator*(T f) const
+    {
+        return Vector3(x_ * f, y_ * f, z_ * f);
+    }
+
+    constexpr Vector3 operator/(T f) const
+    {
+        f = T(1.0) / f;
+        return Vector3(x_ * f, y_ * f, z_ * f);
+    }
+
+    constexpr Vector3 &operator+=(const Vector3 &other)
+    {
+        x_ += other.x_;
+        y_ += other.y_;
+        z_ += other.z_;
+        return *this;
+    }
+
+    constexpr Vector3 &operator-=(const Vector3 &other)
+    {
+        x_ -= other.x_;
+        y_ -= other.y_;
+        z_ -= other.z_;
+        return *this;
+    }
+
+    constexpr Vector3 &operator*=(T f)
+    {
+        x_ *= f;
+        y_ *= f;
+        z_ *= f;
+        return *this;
+    }
+
+    constexpr Vector3 &operator/=(T f)
+    {
+        f = T(1.0) / f;
+        x_ *= f;
+        y_ *= f;
+        z_ *= f;
+        return *this;
+    }
+
+    constexpr T dot(const Vector3 &other) const
+    {
+        return x_ * other.x_ + y_ * other.y_ + z_ * other.z_;
+    }
+
+    constexpr Vector3 cross(const Vector3 &other) const
+    {
+        return Vector3(y_ * other.z_ - z_ * other.y_,
+                       z_ * other.x_ - x_ * other.z_,
+                       x_ * other.y_ - y_ * other.x_);
+    }
 
 private:
     T x_;
