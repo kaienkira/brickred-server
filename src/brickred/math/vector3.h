@@ -5,8 +5,14 @@
 
 namespace brickred::math {
 
-template <class T, std::enable_if_t<std::is_floating_point_v<T>, int> = 0>
+template <class T>
 class Vector3 final {
+    static_assert(
+        std::is_floating_point_v<T> &&
+        std::is_const_v<T> == false &&
+        std::is_volatile_v<T> == false,
+        "Vector3<T> requires unqualified floating point T");
+
 public:
     constexpr Vector3() : x_(0), y_(0), z_(0) {}
     constexpr Vector3(T x, T y, T z) : x_(x), y_(y), z_(z) {}
