@@ -14,12 +14,15 @@ class Vector3 final {
         "Vector3<T> requires unqualified floating point T");
 
 public:
-    constexpr Vector3() : x_(0), y_(0), z_(0) {}
+    constexpr Vector3() : x_(T(0)), y_(T(0)), z_(T(0)) {}
     constexpr Vector3(T x, T y, T z) : x_(x), y_(y), z_(z) {}
 
     constexpr T getX() const { return x_; }
     constexpr T getY() const { return y_; }
     constexpr T getZ() const { return z_; }
+    constexpr void setX(T x) { x_ = x; }
+    constexpr void setY(T y) { y_ = y; }
+    constexpr void setZ(T z) { z_ = z; }
 
 private:
     T x_;
