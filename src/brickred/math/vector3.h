@@ -1,6 +1,7 @@
 #ifndef BRICKRED_MATH_VECTOR3_H
 #define BRICKRED_MATH_VECTOR3_H
 
+#include <cmath>
 #include <type_traits>
 
 namespace brickred::math {
@@ -104,6 +105,16 @@ public:
         return Vector3(y_ * other.z_ - z_ * other.y_,
                        z_ * other.x_ - x_ * other.z_,
                        x_ * other.y_ - y_ * other.x_);
+    }
+
+    constexpr T getSqrMagnitude() const
+    {
+        return x_ * x_ + y_ * y_ + z_ * z_;
+    }
+
+    T getMagnitude() const
+    {
+        return std::sqrt(getSqrMagnitude());
     }
 
 private:
