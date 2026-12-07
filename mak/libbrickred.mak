@@ -49,6 +49,7 @@ include mak/main.mak
 install:
 	@mkdir -p "$(BRICKRED_INSTALL_PREFIX)"/include/brickred
 	@mkdir -p "$(BRICKRED_INSTALL_PREFIX)"/include/brickred/codec
+	@mkdir -p "$(BRICKRED_INSTALL_PREFIX)"/include/brickred/math
 	@mkdir -p "$(BRICKRED_INSTALL_PREFIX)"/include/brickred/protocol
 	@cp src/brickred/*.h \
 		"$(BRICKRED_INSTALL_PREFIX)"/include/brickred
